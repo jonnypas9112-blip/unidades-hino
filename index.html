@@ -268,7 +268,8 @@ const sections=[
  ['Rodaje y fluidos',['Neumáticos','Tanque combustible','DEF']],
  ['Eléctrico y cabina',['Sistema eléctrico','Baterías','Cabina']],
  ['Seguridad y tecnología',['Seguridad y confort','Telemetría','Velocidad máx.','Habilidad pendiente']],
- ['Precios',['Precio lista MY 2027 (MXN)','Modalidad lista','Precio especial MY 2027 (MXN)','Modalidad especial','Notas']]
+ ['Precios MY 2027',['Precio lista MY 2027 (MXN)','Modalidad lista','Precio especial MY 2027 (MXN)','Modalidad especial']],
+ ['Precios MY 2026 · FC 1024',['Precio lista MY 2026 (MXN)','Precio especial MY 2026 (MXN)']]
 ];
 function displayValue(k,v){
   if(v===null||v===undefined||v==='') return 'No especificado';
@@ -306,7 +307,7 @@ function openRow(r){
   top.appendChild(info);
   detailsEl.appendChild(top);
   sections.slice(1).forEach(([name,keys])=>{detailsEl.appendChild(makeSection(name,keys));});
-  noteEl.textContent='Precios actualizados con las listas públicas HIMEX del 01-sep-2026. Las dimensiones se incorporaron de los diagramas proporcionados para cada modelo/versión. Verifica vigencia, inventario, configuración y condiciones comerciales antes de cotizar.';
+  noteEl.textContent='Precios actualizados con listas públicas HIMEX del 01-dic-2026. MY 2027 para Serie 300 y Serie 500; MY 2026 conservado para FC 1024 donde aplica. Verifica vigencia, inventario, configuración y condiciones comerciales antes de cotizar.';
   overlay.classList.add('show'); document.body.style.overflow='hidden'; window.current=r;
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
