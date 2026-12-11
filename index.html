@@ -268,7 +268,7 @@ const sections=[
  ['Rodaje y fluidos',['Neumáticos','Tanque combustible','DEF']],
  ['Eléctrico y cabina',['Sistema eléctrico','Baterías','Cabina']],
  ['Seguridad y tecnología',['Seguridad y confort','Telemetría','Velocidad máx.','Habilidad pendiente']],
- ['Precios MY 2027',['Precio lista MY 2027 (MXN)','Modalidad lista','Precio especial MY 2027 (MXN)','Modalidad especial']],
+ ['Precios MY 2027',['Precio lista MY 2027 (MXN)','Modalidad lista','Precio especial MY 2027 (MXN)','Modalidad especial','Precio HINOTON (MXN)']],
  ['Precios MY 2026 · FC 1024',['Precio lista MY 2026 (MXN)','Precio especial MY 2026 (MXN)']]
 ];
 function displayValue(k,v){
@@ -284,7 +284,7 @@ function makeSection(name,keys, cls='section'){
   s.appendChild(fs); return s;
 }
 function openRow(r){
-  titleEl.textContent=`HINO ${r['Modelo']}`; subtitleEl.textContent=`${r['Serie']} · ${r['Versión']} · MY 2027`;
+  titleEl.textContent=`HINO ${r['Modelo']}`; subtitleEl.textContent=`${r['Serie']} · ${r['Versión']} · MY 2026 / MY 2027 (según disponibilidad de lista)`;
   detailsEl.innerHTML='';
   runningRow=r;
   const sp=specFor(r); const img=DIM_IMAGES[dimKey(r)];
@@ -312,7 +312,7 @@ function openRow(r){
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function close(){overlay.classList.remove('show');document.body.style.overflow='';}
-function textFicha(r){const sp=specFor(r); const dimText=sp?Object.entries(sp).map(([k,v])=>`${k}: ${num(v)} mm`).join(' · '):'No especificado'; return `HINO ${r['Modelo']} ${r['Versión']}\nSerie: ${r['Serie']}\nPBV: ${displayValue('PBV (kg)',r['PBV (kg)'])}\nCarga sobre chasis: ${displayValue('Carga útil sobre chasis (kg)',r['Carga útil sobre chasis (kg)'])}\nPeso chasis+cabina: ${displayValue('Peso chasis+cabina (kg)',r['Peso chasis+cabina (kg)'])}\nMotor: ${r['Motor']||'No especificado'}\nPotencia: ${r['Potencia']||'No especificado'}\nTorque: ${r['Torque']||'No especificado'}\nTransmisión: ${r['Transmisión']||'No especificado'}\nEje trasero: ${r['Eje trasero']||'No especificado'}\nDimensiones del diagrama: ${dimText}\nPrecio ${r['Precio especial MY 2027 (MXN)']==null?'lista (contado/financiado)':'especial contado'} MY 2027: ${money(r['Precio especial MY 2027 (MXN)'] ?? r['Precio lista MY 2027 (MXN)'])}`;}
+function textFicha(r){const sp=specFor(r); const dimText=sp?Object.entries(sp).map(([k,v])=>`${k}: ${num(v)} mm`).join(' · '):'No especificado'; return `HINO ${r['Modelo']} ${r['Versión']}\nSerie: ${r['Serie']}\nPBV: ${displayValue('PBV (kg)',r['PBV (kg)'])}\nCarga sobre chasis: ${displayValue('Carga útil sobre chasis (kg)',r['Carga útil sobre chasis (kg)'])}\nPeso chasis+cabina: ${displayValue('Peso chasis+cabina (kg)',r['Peso chasis+cabina (kg)'])}\nMotor: ${r['Motor']||'No especificado'}\nPotencia: ${r['Potencia']||'No especificado'}\nTorque: ${r['Torque']||'No especificado'}\nTransmisión: ${r['Transmisión']||'No especificado'}\nEje trasero: ${r['Eje trasero']||'No especificado'}\nDimensiones del diagrama: ${dimText}\nPrecio lista MY 2027: ${money(r['Precio lista MY 2027 (MXN)'])}\nPrecio especial MY 2027: ${money(r['Precio especial MY 2027 (MXN)'])}\nPrecio HINOTON: ${money(r['Precio HINOTON (MXN)'])}\nPrecio lista MY 2026: ${money(r['Precio lista MY 2026 (MXN)'])}\nPrecio especial MY 2026: ${money(r['Precio especial MY 2026 (MXN)'])}`;}
 function setMode(next){
   mode=next;
   const catalog=next==='catalog';
